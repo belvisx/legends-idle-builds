@@ -29,12 +29,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .lv input[type=number]{width:92px;height:44px;font:700 20px "Nunito Sans",sans-serif;background:var(--deep);color:var(--ink);border:2px solid var(--soft);padding:0 8px}
 #paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
 #paths button{background:var(--deep);padding:12px 14px;display:block}#paths b{display:block;font-size:18px;line-height:1.2;margin-bottom:4px}#paths span{font-size:14px;line-height:1.35;display:block}#paths em{font-style:normal;font-weight:700;font-size:13px;background:var(--hot);color:var(--deep);padding:1px 7px;display:inline-block;margin-bottom:6px}
+#team h2{font-size:22px;margin-top:20px}.tm{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:10px}
+.tm>div{background:var(--deep);padding:12px;--s:44px}.tm .to{display:flex;gap:10px;align-items:center;width:100%}.tm .to b{flex:1;font-size:18px}.tm .to:hover b{color:var(--on)}
+.tm .nv{display:flex;align-items:center;gap:6px;margin-top:8px}.tm .nv button{width:40px;height:40px;border:2px solid var(--soft);font-weight:700;text-align:center}.tm .nv button:hover{border-color:var(--ink)}.tm .nv span{min-width:70px;text-align:center}
+.tm dl{margin:10px 0 0;font-size:14px;line-height:1.35}.tm dt{color:var(--soft)}.tm dd{margin:0 0 6px;font-weight:700}
+.av{border:2px solid var(--hot);padding:8px 12px;margin-top:14px}.tem .i{outline:3px solid var(--on)}.its .tem small.ok{color:var(--on);font-weight:700}
 @media(max-width:560px){#nav{grid-template-columns:repeat(4,minmax(0,1fr))}#paths{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="w"><h1>Builds do Legends Idle</h1>
 <p>Escolha o campeão e ponha o nível dele. O guia diz o próximo ponto da árvore e o que equipar. Dados da wiki do jogo de <span id="dt"></span>.</p>
+<p id="av" class="av" role="status" hidden></p>
+<div id="team"></div>
 <nav id="nav" aria-label="Campeões"></nav>
-<div class="lv"><label for="nr"><b>Nível</b></label><input id="nr" type="range" min="1" max="310"><input id="nn" type="number" inputmode="numeric" min="1" max="500" aria-label="Nível em número"><button class="bt" id="cp" type="button">Copiar link desta build</button></div>
+<div class="lv"><label for="nr"><b>Nível</b></label><input id="nr" type="range" min="1" max="310"><input id="nn" type="number" inputmode="numeric" min="1" max="500" aria-label="Nível em número"><button class="bt" id="tb" type="button"></button><button class="bt" id="cp" type="button">Copiar link desta build</button></div>
 <div id="paths" role="group" aria-label="Caminhos"></div>
 <p id="pq" style="margin-top:12px"></p>
 </header>
@@ -99,18 +106,18 @@ const GR=[['Dano',['Dano de ataque','Poder de habilidade','Velocidade de ataque'
 const pic=k=>`<i class="i" style="background-position:calc(var(--s,48px)*${-(k%15)*1.03125}) calc(var(--s,48px)*${-Math.floor(k/15)*1.03125})"></i>`;
 const num=n=>n.toLocaleString('pt-BR'),pts=l=>l<6?l+1:l,niv=s=>s<=6?Math.max(1,s-1):s;
 for(const c of D.c)K[c.id]=c;
-let cur=D.c[0].id,cam=0,sel=null,L={};
-try{L=JSON.parse(localStorage.getItem('niveis'))||{};const u=JSON.parse(localStorage.getItem('ultima'));if(u&&K[u[0]]){cur=u[0];cam=+u[1]||0}}catch(e){}
+let cur=D.c[0].id,cam=0,sel=null,L={},B={},M=[],C={};
+try{L=JSON.parse(localStorage.getItem('niveis'))||{};B=JSON.parse(localStorage.getItem('itens'))||{};M=(JSON.parse(localStorage.getItem('time'))||[]).filter(c=>K[c]);C=JSON.parse(localStorage.getItem('caminhos'))||{};const u=JSON.parse(localStorage.getItem('ultima'));if(u&&K[u[0]]){cur=u[0];cam=+u[1]||0}}catch(e){}
 const lvl=()=>Math.min(500,Math.max(1,Math.round(+L[cur])||1));
-const save=()=>{try{localStorage.setItem('niveis',JSON.stringify(L));localStorage.setItem('ultima',JSON.stringify([cur,cam]))}catch(e){}};
+const save=()=>{try{localStorage.setItem('niveis',JSON.stringify(L));localStorage.setItem('ultima',JSON.stringify([cur,cam]));localStorage.setItem('itens',JSON.stringify(B));localStorage.setItem('time',JSON.stringify(M));localStorage.setItem('caminhos',JSON.stringify(C))}catch(e){}};
 // ordem de compra: fileira a fileira, com a postura e o ápice sugeridos
 const G=()=>K[cur].w[cam].g;
-const ord=()=>{const g=G();return [0,1,2,3,4,5,6,7+g.p,10,11,12,13,14+g.a]};
-const steps=w=>{let s=0;return ord().map(i=>{const de=s+1;s+=w.t[i].p;return {i,at:niv(s),de:niv(de),s}})};
+const steps=w=>{let s=0;const g=w.g;return [0,1,2,3,4,5,6,7+g.p,10,11,12,13,14+g.a].map(i=>{const de=s+1;s+=w.t[i].p;return {i,at:niv(s),de:niv(de),s}})};
 const FA=[['Começo',1,19],['Primeiros lendários',20,139],['Segunda leva',140,169],['Conjunto final',170,999]];
 const nota=n=>V[n]?'vem de '+V[n]:'';
 const onde=n=>{const i=D.it[n];return V[n]?'Não cai: vem de '+V[n]+'.':!/lend/i.test(i.t)?'':'Cai de monstros comuns a partir de '+(i.f<100?'Krugs Azul (abre no nível 26) e de chefes a partir do nível 20':i.f<150?'Rota Superior (abre no nível 125)':'Gromp Azul (abre no nível 155)')+'. Na letra D, pode cair antes, desde Krugs Azul.'};
-const it=(n,x,o)=>`<li class="${o?'off':''}"><button type="button" data-it="${n}">${pic(D.it[n].i)}${n}${x?`<small>${x}</small>`:''}</button></li>`;
+const tem=n=>(B[cur]||[]).includes(n);
+const it=(n,x,o)=>`<li class="${o?'off':''} ${tem(n)?'tem':''}"><button type="button" data-it="${n}">${pic(D.it[n].i)}${n}${tem(n)?'<small class="ok">já tenho</small>':''}${x?`<small>${x}</small>`:''}</button></li>`;
 const list=a=>`<ul class="its">${a.join('')}</ul>`;
 const comb=x=>x.c.map(c=>`<p style="margin-top:6px"><b>Combinação ${c[0]}</b>, com ${c[1]} (${c[2]}): ${c[3]}</p>`).join('');
 function tal(x,h,extra){return `<div class="card" style="--s:64px">${pic(x.i)}<div>${h?`<span>${h}</span>`:''}<strong>${x.n}</strong>${x.e.map(t=>`<p>${t}</p>`).join('')}<p>${x.h}. ${x.p===100?'100 pontos: 40 no primeiro nível e 60 no segundo.':x.p+' pontos, em '+x.v+' níveis.'}</p>${x.z?`<p class="z">Façanha antes: ${x.z}</p>`:''}${extra||''}</div></div>`}
@@ -123,13 +130,17 @@ if(nx){const x=w.t[nx.i],f=P-(nx.s-x.p);h+=tal(x,`<b>Ponha os pontos aqui.</b> $
 else h+=P<310?tal(c.r,'<b>Ponha os pontos aqui.</b> Fecha no nível 310.'):'<p>Caminho completo. Os pontos que sobram vão para outro caminho.</p>';
 const fz=st.find(s=>s.s>P&&s!==nx&&w.t[s.i].z);if(fz)h+=`<p><b>Vá juntando a façanha de ${w.t[fz.i].n}:</b> ${w.t[fz.i].z} Ela libera o passo ${st.indexOf(fz)+1}, no nível ${fz.de}.</p>`;
 if(p===0){const O=new Map(D.o.map(([v,n,q])=>[n,num(q)+' de ouro'+(v>l?', nível '+v:'')]));h+=`<div><h3>Compre no Ornn agora</h3>${list(G().i[0].map(n=>it(n,O.get(n)||'cai dos monstros')))}<p class="f">Poção de Vida no Lojista: 12 de ouro.${c.m?' Poção de Mana: 5.':' Este campeão não usa mana.'}</p></div>`}
-else h+=`<div><h3>Monte este conjunto</h3><p class="f">Toque no item para ver onde cai.</p>${list(G().i[p].map(n=>it(n,nota(n))))}</div>`;
-h+=`<p><b>Zona:</b> ${z[1]}. É a da estrela do mapa (M) no seu nível. Se a <b>seta verde</b> estiver em outra, vá nela: marca o melhor XP por hora do seu campeão.</p>`;
+else{const L7=G().i[p],fa=L7.filter(n=>!tem(n));h+=`<div><h3>Monte este conjunto</h3><p class="f">${fa.length===7?'Toque no item para ver onde cai e marcar que já tem.':fa.length?`Você tem ${7-fa.length} de 7. Busque agora: <b>${fa[0]}</b>${V[fa[0]]?', que vem de '+V[fa[0]]:''}.`:'Conjunto completo.'}</p>${list(G().i[p].map(n=>it(n,nota(n))))}</div>`}
+if(l<140){const e=G().e;h+=`<div><h3>Enquanto o lendário não cai</h3><p class="f">Épicos para usar no lugar, escolhidos pelos atributos. Eles caem desde o nível 1. Se a seta ▲ indicar outro, siga a seta.</p>${list(e.map(n=>it(n,'')))}</div>`}
+h+=`<p><b>Zona:</b> abra o mapa (M) e vá na da <b>seta verde</b>, o melhor XP por hora do seu campeão. A da estrela no seu nível é ${z[1]}, mas nem sempre rende mais.${l<60?' Lendário de monstro comum só cai de Krugs em diante.':''}</p>`;
 $('now').innerHTML=h;
 document.querySelectorAll('.ph').forEach((e,i)=>e.classList.toggle('cur',i===p));
 document.querySelectorAll('#st li').forEach((e,i)=>{const s=i<13?st[i].s:310;e.className=s<=P?'ok':(i<13?st[i]===nx:!nx)?'ag':''});
-$('nr').value=Math.min(l,310);if(document.activeElement!==$('nn'))$('nn').value=l}
-function draw(){const c=K[cur],w=c.w[cam],g=G(),st=steps(w),S=new Set(w.s);
+team();$('nr').value=Math.min(l,310);if(document.activeElement!==$('nn'))$('nn').value=l}
+function team(){const e=$('team');$('tb').textContent=M.includes(cur)?'Tirar do time':'Pôr no time';
+e.innerHTML=M.length?`<h2>Meu time</h2><div class="tm">${M.map(id=>{const c=K[id],l=Math.min(500,Math.max(1,Math.round(+L[id])||1)),w=c.w[C[id]??c.g.c],P=pts(l),nx=steps(w).find(s=>s.s>P),I=w.g.i[FA.findIndex(f=>l<=f[2])],f=I.find(n=>!(B[id]||[]).includes(n));
+return `<div><button type="button" class="to" data-t="${id}">${pic(c.i)}<b>${c.n}</b></button><div class="nv"><button type="button" data-m="${id}" data-d="-1" aria-label="Menos um nível de ${c.n}">−</button><span>nível <b>${l}</b></span><button type="button" data-m="${id}" data-d="1" aria-label="Mais um nível de ${c.n}">+</button></div><dl><dt>Pontos em</dt><dd>${nx?w.t[nx.i].n+', até o nível '+nx.at:P<310?c.r.n:'caminho completo'}</dd><dt>Próximo item</dt><dd>${f?f+(V[f]?' (vem de '+V[f]+')':''):'conjunto completo'}</dd></dl></div>`}).join('')}</div>`:''}
+function draw(){C[cur]=cam;save();const c=K[cur],w=c.w[cam],g=G(),st=steps(w),S=new Set(w.s);
 $('nav').innerHTML=D.c.map(x=>`<button type="button" id="b-${x.id}" data-k="${x.id}" aria-pressed="${x.id===cur}">${pic(x.i)}${x.n}</button>`).join('');
 $('paths').innerHTML=c.w.map((x,i)=>`<button type="button" id="p-${i}" data-p="${i}" aria-pressed="${i===cam}">${i===c.g.c?'<em>Sugerido</em>':''}<b>${x.n}</b><span>${x.l}</span></button>`).join('');
 $('pq').innerHTML=cam===c.g.c?c.g.y:`Você está vendo uma alternativa. O guia sugere <b>${c.w[c.g.c].n}</b> para ${c.n}.`;
@@ -151,16 +162,21 @@ $('us').innerHTML=u.map(([a,t])=>`<div><dt>${a}</dt><dd>${t}</dd></div>`).join('
 $('pr').innerHTML=c.g.r.map(t=>`<p style="margin-top:8px">${t}</p>`).join('');
 live()}
 function open(n){const x=D.it[n],w=K[cur].w[cam],cf=w.s.filter(m=>m!==n&&x.n.some(t=>t.includes(m)));
-$('dc').innerHTML=`<div class="card" style="--s:64px">${pic(x.i)}<div><h3 id="dn">${n}</h3><p>${x.t[0].toUpperCase()+x.t.slice(1)}</p></div></div><table>${x.a.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td></tr>`).join('')}</table><p class="f">Letra A. ${x.o||'Primeira faixa em que cai: '+x.f+'.'}</p>${x.p.map(p=>`<p><b>${p[0]}.</b> ${p[1]}</p>`).join('')}${onde(n)&&!V[n]?`<p>${onde(n)}</p>`:''}${V[n]?`<p>Não cai: vem de ${V[n]}. Ele enche ${n==='Abraço de Seraph'?'com habilidades':'com ataques e habilidades'} que acertam e, ao completar 360 de mana, evolui na Fonte por 2.500 de ouro.</p>`:''}${x.n.length?`<p class="s"><b>${cf.length?'Atenção, repete efeito de outra peça do conjunto ('+cf.join(', ')+').':'Efeitos que não somam.'}</b> ${x.n.join(' ')}</p>`:''}`;$('dlg').showModal()}
+$('dc').innerHTML=`<div class="card" style="--s:64px">${pic(x.i)}<div><h3 id="dn">${n}</h3><p>${x.t[0].toUpperCase()+x.t.slice(1)}</p></div></div><table>${x.a.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td></tr>`).join('')}</table><p class="f">Letra A. ${x.o||'Primeira faixa em que cai: '+x.f+'.'}</p>${x.p.map(p=>`<p><b>${p[0]}.</b> ${p[1]}</p>`).join('')}${onde(n)&&!V[n]?`<p>${onde(n)}</p>`:''}${V[n]?`<p>Não cai: vem de ${V[n]}. Ele enche ${n==='Abraço de Seraph'?'com habilidades':'com ataques e habilidades'} que acertam e, ao completar 360 de mana, evolui na Fonte por 2.500 de ouro.</p>`:''}<p><button class="bt" type="button" id="dt2" data-own="${n}">${tem(n)?'Não tenho mais':'Já tenho este item'}</button></p>${x.n.length?`<p class="s"><b>${cf.length?'Atenção, repete efeito de outra peça do conjunto ('+cf.join(', ')+').':'Efeitos que não somam.'}</b> ${x.n.join(' ')}</p>`:''}`;$('dlg').showModal()}
 const hash=()=>`#${cur}-${cam+1}-${lvl()}`,go=()=>{const m=location.hash.match(/^#([a-z-]+?)(?:-([123]))?(?:-(\d{1,3}))?$/);if(m&&K[m[1]]){cur=m[1];cam=m[2]?m[2]-1:K[cur].g.c;if(m[3])L[cur]=+m[3]}else if(!location.hash&&!localStorage.getItem('ultima'))cam=K[cur].g.c;sel=null;save();draw()};
 const put=()=>{try{history.replaceState(null,'',hash())}catch(e){}save()};
 const setL=v=>{L[cur]=Math.min(500,Math.max(1,Math.round(+v)||1));put();live()};
 $('dt').textContent=D.data;
 $('nr').oninput=e=>setL(e.target.value);$('nn').oninput=e=>e.target.value&&setL(e.target.value);$('nn').onblur=()=>live();
-$('nav').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;cam=K[cur].g.c;sel=null;put();draw();$('b-'+cur).focus()}};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;cam=C[cur]??K[cur].g.c;sel=null;put();draw();$('b-'+cur).focus()}};
 $('paths').onclick=e=>{const b=e.target.closest('button');if(b){cam=+b.dataset.p;sel=null;put();draw();$('p-'+cam).focus()}};
 $('tree').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;sel=sel===i?null:i;live()}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-it]');if(b)open(b.dataset.it)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-it]');if(b)return open(b.dataset.it);const o=e.target.closest('[data-own]');if(o){const n=o.dataset.own,a=B[cur]||[];B[cur]=a.includes(n)?a.filter(x=>x!==n):[...a,n];save();draw();open2(n)}});
+const open2=n=>{const b=$('dt2');if(b)b.textContent=tem(n)?'Não tenho mais':'Já tenho este item'};
+$('tb').onclick=()=>{M=M.includes(cur)?M.filter(x=>x!==cur):M.length<4?[...M,cur]:M;save();team();if(M.length===4&&!M.includes(cur))$('tb').textContent='O time já tem 4'};
+$('team').onclick=e=>{const t=e.target.closest('[data-t]'),m=e.target.closest('[data-m]');if(t){cur=t.dataset.t;cam=C[cur]??K[cur].g.c;sel=null;put();draw()}else if(m){const id=m.dataset.m,d=+m.dataset.d;L[id]=Math.min(500,Math.max(1,(Math.round(+L[id])||1)+d));if(id===cur)put();save();live();document.querySelector(`[data-m="${id}"][data-d="${d}"]`).focus()}};
+// aviso de patch: a Vercel compara a wiki com a nossa leitura uma vez por dia
+fetch('api/mudou').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.mudou||!j.mudou.length)return;const n=j.mudou.filter(c=>K[c]).map(c=>K[c].n);if(!n.length)return;$('av').innerHTML=`<b>A wiki mudou depois da nossa leitura de ${D.data}.</b> ${n.length>6?'Quase todos os campeões podem ter números diferentes':'Pode haver números diferentes em '+n.join(', ')}. Na dúvida, vale a tela do jogo.`;$('av').hidden=false}).catch(()=>{});
 $('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 $('cp').onclick=async()=>{put();const b=$('cp');try{await navigator.clipboard.writeText(location.href);b.textContent='Link copiado'}catch(e){b.textContent='Copie o endereço do navegador'}setTimeout(()=>b.textContent='Copiar link desta build',2000)};
 if(window.top!==window)$('cp').hidden=true;
