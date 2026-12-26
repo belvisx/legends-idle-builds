@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Builds do Legends Idle</title>
+<meta name="claude:search" content="Guia de builds para os 19 campeões do Legends Idle, RPG idle de navegador. Escolha campeão, caminho e nível: a árvore de talentos acende na ordem, com conjunto de itens, atributos que aumentam o dano e compras no Ornn, tudo tirado da wiki do jogo. Página escura em verde-água, com ícones em pixel art.">
+<meta name="description" content="Talentos, itens e compras no Ornn para os 19 campeões do Legends Idle, com os números da wiki do jogo.">
+<meta property="og:title" content="Builds do Legends Idle"><meta property="og:description" content="Escolha o campeão e o nível. Talentos, itens e compras, com os números da wiki do jogo."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#0f3a3d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%230f3a3d' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ff7d5c' d='M7 2h2v8H7zM4 10h8v2H4zM7 12h2v2H7z'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f3a3d;--deep:#092629;--ink:#f3f1e4;--soft:#b9d0c8;--hot:#ff7d5c;--on:#8fe6c4;--line:#2b5c5d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans","Trebuchet MS",sans-serif;line-height:1.05;margin:0;font-weight:600}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:30px}h3{font-size:22px}p{margin:0;max-width:68ch}a{color:var(--on)}
+.w{max-width:1160px;margin:auto;padding:24px 16px}.duo{background:var(--deep)}.s{color:var(--soft)}.f{font-size:14px;color:var(--soft);margin-top:8px}
+.i{display:block;flex:none;width:var(--s,48px);height:var(--s,48px);background:url(icones.webp) 0 0/calc(var(--s,48px)*15.46875) auto;image-rendering:pixelated}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+.bt{border:2px solid var(--soft);padding:0 14px;height:44px;font-weight:700}.bt:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:18px}
+#nav button{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--deep);padding:8px 4px;font-weight:700;font-size:14px;line-height:1.2;text-align:center}
+#nav button[aria-pressed=true],#paths button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.lv{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.lv input[type=range]{flex:1 1 200px;height:44px;accent-color:var(--hot)}
+.lv input[type=number]{width:92px;height:44px;font:700 20px "Nunito Sans",sans-serif;background:var(--deep);color:var(--ink);border:2px solid var(--soft);padding:0 8px}
+#paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+#paths button{background:var(--deep);padding:12px 14px;display:block}#paths b{display:block;font-size:18px;line-height:1.2;margin-bottom:4px}#paths span{font-size:14px;line-height:1.35;display:block}#paths em{font-style:normal;font-weight:700;font-size:13px;background:var(--hot);color:var(--deep);padding:1px 7px;display:inline-block;margin-bottom:6px}
+@media(max-width:560px){#nav{grid-template-columns:repeat(4,minmax(0,1fr))}#paths{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="w"><h1>Builds do Legends Idle</h1>
+<p>Escolha o campeão e ponha o nível dele. O guia diz o próximo ponto da árvore e o que equipar. Dados da wiki do jogo de <span id="dt"></span>.</p>
+<nav id="nav" aria-label="Campeões"></nav>
+<div class="lv"><label for="nr"><b>Nível</b></label><input id="nr" type="range" min="1" max="310"><input id="nn" type="number" inputmode="numeric" min="1" max="500" aria-label="Nível em número"><button class="bt" id="cp" type="button">Copiar link desta build</button></div>
+<div id="paths" role="group" aria-label="Caminhos"></div>
+<p id="pq" style="margin-top:12px"></p>
+</header>
+<style>
+.duo .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.tree{display:grid;gap:9px;margin-top:14px}.row{display:flex;justify-content:center;gap:14px}
+.n{position:relative;--s:52px;padding:3px;border:3px solid transparent;opacity:.62}
+.n.no{opacity:.22;filter:grayscale(1)}.n.on{border-color:var(--on);opacity:1}.n.nx{border-color:var(--hot);opacity:1}.n.sel{background:var(--ink);opacity:1}
+.n b{position:absolute;right:-9px;bottom:-7px;background:var(--bg);font-size:13px;line-height:20px;min-width:22px;text-align:center}
+.n.on b{background:var(--on);color:var(--deep)}.n.nx b{background:var(--hot);color:var(--deep)}
+.now{display:grid;gap:22px;align-content:start}.card{display:flex;gap:14px;align-items:flex-start}
+.card strong{display:block;font-size:18px;line-height:1.3}.card p{font-size:15px;color:var(--soft)}.card p.z{color:var(--hot)}
+.its{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:14px 8px;margin:12px 0 0;padding:0;list-style:none}
+.its button{display:block;width:100%;font-size:14px;line-height:1.25}.its .i{margin-bottom:6px}.its small{display:block;font-size:13px;color:var(--soft)}.its button:hover{color:var(--on)}.off .i{opacity:.4}
+@media(max-width:680px){.duo .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="duo"><div class="w g"><div><h2 id="pt"></h2><p class="s" id="pl" style="margin-top:6px"></p><div class="tree" id="tree"></div>
+<p class="f" style="margin-top:18px">Suba de baixo para cima, na ordem dos números. Apagados: não pegue. Toque para ver o efeito.</p></div>
+<div class="now" id="now" aria-live="polite"></div></div></section>
+<style>
+.ph{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 28px;padding:24px 0;border-top:2px solid var(--line)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:16px}.tri .card{flex-direction:column;--s:56px}
+.us{display:grid;gap:8px;margin:12px 0 0}.us div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 16px;font-size:15px}.us dt{font-weight:700}.us dd{margin:0;color:var(--soft)}
+summary{cursor:pointer;font-weight:700;padding:10px 0}section.blk{padding-top:12px}
+dialog{background:var(--deep);color:var(--ink);border:3px solid var(--on);max-width:min(560px,calc(100vw - 24px));width:100%;padding:20px;max-height:85vh;overflow:auto}dialog::backdrop{background:#000a}
+dialog table{border-collapse:collapse;margin:12px 0;width:100%}dialog td{padding:4px 0;border-bottom:1px solid var(--line)}dialog td+td{text-align:right;font-weight:700}dialog p{margin-top:10px}
+ul.rules{columns:2 300px;column-gap:40px;padding-left:20px}ul.rules li{margin-bottom:10px;break-inside:avoid}
+@media(max-width:680px){.ph,.tri{grid-template-columns:minmax(0,1fr)}.tri .card{flex-direction:row}}
+</style>
+<style>
+ol.st{list-style:none;margin:16px 0 0;padding:0;columns:2 290px;column-gap:40px}ol.st li{break-inside:avoid;display:flex;gap:12px;align-items:center;padding:8px 0;border-top:2px solid var(--line);--s:40px}
+ol.st .q{flex:none;width:92px;color:var(--soft);font-size:14px}ol.st b{display:block;line-height:1.25}ol.st small{font-size:13px;color:var(--soft);display:block}ol.st .z{color:var(--hot)}ol.st li.ok{opacity:.5}ol.st li.ag .q{color:var(--hot);font-weight:700}
+</style>
+<main class="w">
+<section class="blk"><h2>Ordem exata dos talentos</h2><p class="f">Encha cada talento antes de passar ao próximo. Se uma façanha travar, compre o próximo liberado e volte depois.</p><ol class="st" id="st"></ol></section>
+<section class="blk" style="margin-top:32px"><h2>O que equipar em cada fase</h2><div id="set" style="margin-top:16px"></div></section>
+<details style="margin-top:20px"><summary>Outras opções: posturas, ápices e itens</summary>
+<h3 style="margin-top:12px">Posturas</h3><div class="tri" id="pos"></div><h3 style="margin-top:28px">Ápices</h3><div class="tri" id="ap"></div><div id="ex" style="margin-top:24px"></div></details>
+<details><summary id="ut"></summary><p class="f">Fonte: "Interações dos atributos", nas páginas dos itens. P é a passiva. Não está em ordem de força.</p><dl class="us" id="us"></dl></details>
+<details><summary>Como a sugestão foi escolhida</summary><div id="pr"></div></details>
+</main>
+<section class="duo"><div class="w"><h2>Regras do jogo que valem para todos</h2>
+<ul class="rules">
+<li><b>Seta ▲ da Mochila:</b> desde 26/12/2026, o jogo simula uma caçada com o item e outra sem ele, na zona do campeão. Num espaço livre, ou para quem ainda não caçou, ele compara só o Poder.</li>
+<li><b>Ouro por hora:</b> o mapa (M) estima o de cada zona para o seu campeão, com os itens e talentos dele.</li>
+<li><b>Lendários:</b> os monstros comuns soltam a partir de Krugs Azul, que abre no nível 26. Antes, eles vêm de chefes a partir do nível 20, da Fonte dos desejos ou do Mercado.</li>
+<li><b>Refino:</b> até +7, a falha não tira nível e há tentativa certa. De +8 em diante, cada falha volta 1 nível.</li>
+<li><b>Façanhas</b> contam sozinhas enquanto o campeão caça, mesmo antes de o talento abrir.</li>
+<li><b>Desfazer a árvore</b> devolve todos os pontos e custa 500.000 de ouro na primeira vez. Depois, o preço dobra a cada uso na conta.</li>
+</ul>
+<details><summary>De onde vem cada informação</summary>
+<p class="s">Talentos, façanhas, conjuntos, itens, atributos e preços foram copiados por código da <a href="https://wiki.legendsidle.lol/">wiki do Legends Idle</a> em 26/12/2026. O jogo pode mudar depois disso; se algo aqui discordar da tela do jogo, vale a tela.</p>
+<p class="s" style="margin-top:10px">Três coisas são contas desta página: a build sugerida, a ordem dos talentos e o nível em que cada um fecha. As sugestões estão explicadas em "Como a sugestão foi escolhida". A ordem vai da fileira de baixo para a de cima, porque tudo abaixo do ápice soma 200 pontos e ele pede 190. Dentro de uma fileira, a ordem é livre. O nível supõe que você põe todos os pontos neste caminho e já cumpriu as façanhas.</p>
+<p class="s" style="margin-top:10px">Os números dos talentos valem no último nível deles. Os dos itens valem para a letra A.</p></details>
+<p class="f">Builds do Legends Idle foi criado sob a política "Legal Jibber Jabber" da Riot Games, usando recursos pertencentes à Riot Games. A Riot Games não endossa nem patrocina este projeto. Página de fãs, gratuita, sem vínculo com a equipe do Legends Idle.</p></div></section>
+<dialog id="dlg" aria-labelledby="dn"><div id="dc"></div><button class="bt" id="dx" type="button" style="margin-top:16px">Fechar</button></dialog>
+<script src="dados.js"></script>
+<script>{
+const $=i=>document.getElementById(i),K={},V={'Muramana':'Manamune','Abraço de Seraph':'Cajado do Arcanjo','Fimbulwinter':'Aproximação Invernal'};
+const Z=[[1,'Rota Inferior'],[15,'Rota do Meio'],[30,'Krugs Azul'],[50,'Lobos Azul'],[80,'Acuâminas Azul'],[110,'Rubrivira Azul'],[140,'Rota Superior'],[170,'Gromp Azul'],[205,'Azuporã Azul'],[240,'Rota Inferior Vermelha'],[265,'Krugs Vermelho'],[295,'Lobos Vermelho'],[325,'Rota do Meio Vermelha'],[350,'Acuâminas Vermelho'],[380,'Rubrivira Vermelho'],[410,'Rota Superior Vermelha'],[440,'Gromp Vermelho'],[465,'Azuporã Vermelho']];
+const GR=[['Dano',['Dano de ataque','Poder de habilidade','Velocidade de ataque','Chance de crítico','Letalidade','Penetração de armadura','Penetração mágica']],['Vida e defesa',['Vida','Armadura','Resistência mágica','Roubo de vida','Regeneração de vida base','Vida a cada 5 s']],['Recarga, mana e movimento',null]];
+const pic=k=>`<i class="i" style="background-position:calc(var(--s,48px)*${-(k%15)*1.03125}) calc(var(--s,48px)*${-Math.floor(k/15)*1.03125})"></i>`;
+const num=n=>n.toLocaleString('pt-BR'),pts=l=>l<6?l+1:l,niv=s=>s<=6?Math.max(1,s-1):s;
+for(const c of D.c)K[c.id]=c;
+let cur=D.c[0].id,cam=0,sel=null,L={};
+try{L=JSON.parse(localStorage.getItem('niveis'))||{};const u=JSON.parse(localStorage.getItem('ultima'));if(u&&K[u[0]]){cur=u[0];cam=+u[1]||0}}catch(e){}
+const lvl=()=>Math.min(500,Math.max(1,Math.round(+L[cur])||1));
+const save=()=>{try{localStorage.setItem('niveis',JSON.stringify(L));localStorage.setItem('ultima',JSON.stringify([cur,cam]))}catch(e){}};
+// ordem de compra: fileira a fileira, com a postura e o ápice sugeridos
+const G=()=>K[cur].w[cam].g;
+const ord=()=>{const g=G();return [0,1,2,3,4,5,6,7+g.p,10,11,12,13,14+g.a]};
+const steps=w=>{let s=0;return ord().map(i=>{const de=s+1;s+=w.t[i].p;return {i,at:niv(s),de:niv(de),s}})};
+const FA=[['Começo',1,19],['Primeiros lendários',20,99],['Transição',100,149],['Conjunto final',150,999]];
+const nota=n=>V[n]?'vem de '+V[n]:'';
+const it=(n,x,o)=>`<li class="${o?'off':''}"><button type="button" data-it="${n}">${pic(D.it[n].i)}${n}${x?`<small>${x}</small>`:''}</button></li>`;
+const list=a=>`<ul class="its">${a.join('')}</ul>`;
+const comb=x=>x.c.map(c=>`<p style="margin-top:6px"><b>Combinação ${c[0]}</b>, com ${c[1]} (${c[2]}): ${c[3]}</p>`).join('');
+function tal(x,h,extra){return `<div class="card" style="--s:64px">${pic(x.i)}<div>${h?`<span>${h}</span>`:''}<strong>${x.n}</strong>${x.e.map(t=>`<p>${t}</p>`).join('')}<p>${x.h}. ${x.p===100?'100 pontos: 40 no primeiro nível e 60 no segundo.':x.p+' pontos, em '+x.v+' níveis.'}</p>${x.z?`<p class="z">Façanha antes: ${x.z}</p>`:''}${extra||''}</div></div>`}
+function live(){const c=K[cur],w=c.w[cam],l=lvl(),P=pts(l),st=steps(w),nx=st.find(s=>s.s>P),R=[[14,15,16],[13],[11,12],[10],[7,8,9],[5,6],[4],[2,3],[0,1]];
+const node=i=>{const x=w.t[i],k=st.findIndex(s=>s.i===i),s=st[k];return `<button type="button" class="n ${!s?'no':s.s<=P?'on':s===nx?'nx':''} ${sel===i?'sel':''}" data-i="${i}" title="${x.n}" aria-label="${x.n}${s?', passo '+(k+1):', não pegar'}">${pic(x.i)}${s?`<b>${k+1}</b>`:''}</button>`};
+$('tree').innerHTML=R.map(q=>`<div class="row">${q.map(node).join('')}</div>`).join('')+`<div class="row"><button type="button" class="n ${P>=310?'on':''} ${sel===-1?'sel':''}" data-i="-1" title="${c.r.n}" aria-label="${c.r.n}, raiz, passo 14">${pic(c.r.i)}<b>14</b></button></div>`;
+const p=FA.findIndex(f=>l<=f[2]),z=[...Z].reverse().find(z=>z[0]<=l);let h=`<h2>${c.n} no nível ${l}</h2>`;
+if(sel!==null)h+=tal(sel<0?c.r:w.t[sel],'Talento escolhido',comb(sel<0?c.r:w.t[sel]));
+if(nx){const x=w.t[nx.i],f=P-(nx.s-x.p);h+=tal(x,`<b>Ponha os pontos aqui.</b> ${x.p===100||f<1?`Fecha no nível ${nx.at}`:`Já cabem ${f} de ${x.p}; fecha no nível ${nx.at}`}.`)}
+else h+=P<310?tal(c.r,'<b>Ponha os pontos aqui.</b> Fecha no nível 310.'):'<p>Caminho completo. Os pontos que sobram vão para outro caminho.</p>';
+if(p===0){const O=new Map(D.o.map(([v,n,q])=>[n,num(q)+' de ouro'+(v>l?', nível '+v:'')]));h+=`<div><h3>Compre no Ornn agora</h3>${list(G().i[0].map(n=>it(n,O.get(n)||'cai dos monstros')))}<p class="f">Poção de Vida no Lojista: 12 de ouro.${c.m?' Poção de Mana: 5.':' Este campeão não usa mana.'}</p></div>`}
+else h+=`<div><h3>Equipe agora</h3>${list(G().i[p].map(n=>it(n,nota(n))))}</div>`;
+h+=`<p><b>Zona:</b> ${z[1]}. É a que o mapa marca com a estrela no seu nível, se o campeão não costuma morrer nela.</p>`;
+$('now').innerHTML=h;
+document.querySelectorAll('.ph').forEach((e,i)=>e.classList.toggle('cur',i===p));
+document.querySelectorAll('#st li').forEach((e,i)=>{const s=i<13?st[i].s:310;e.className=s<=P?'ok':(i<13?st[i]===nx:!nx)?'ag':''});
+$('nr').value=Math.min(l,310);if(document.activeElement!==$('nn'))$('nn').value=l}
+function draw(){const c=K[cur],w=c.w[cam],g=G(),st=steps(w),S=new Set(w.s);
+$('nav').innerHTML=D.c.map(x=>`<button type="button" id="b-${x.id}" data-k="${x.id}" aria-pressed="${x.id===cur}">${pic(x.i)}${x.n}</button>`).join('');
+$('paths').innerHTML=c.w.map((x,i)=>`<button type="button" id="p-${i}" data-p="${i}" aria-pressed="${i===cam}">${i===c.g.c?'<em>Sugerido</em>':''}<b>${x.n}</b><span>${x.l}</span></button>`).join('');
+$('pq').innerHTML=cam===c.g.c?c.g.y:`Você está vendo uma alternativa. O guia sugere <b>${c.w[c.g.c].n}</b> para ${c.n}.`;
+$('pt').textContent=w.n;$('pl').textContent=w.l;
+const li=(x,q,s)=>`<li><span class="q">${q}</span>${pic(x.i)}<div><b>${x.n}</b><small>${s}</small>${x.z?`<small class="z">Façanha: ${x.z}</small>`:''}</div></li>`;
+$('st').innerHTML=st.map(s=>{const x=w.t[s.i];return x.p===100?li(x,`Nível ${s.de} a ${s.at}`,`100 pontos: o primeiro nível fecha no ${s.s-60}`):li(x,`Nível ${s.de} a ${s.at}`,`${x.p} pontos, até ${x.v}/${x.v}`)}).join('')+li(c.r,'Nível 301 a 310','10 pontos, até 10/10. Raiz, opcional: comprar antes atrasa o resto em 10 níveis');
+const tx=['Peças simples com os atributos deste caminho. Troque pelo que a seta ▲ da Mochila indicar.',g.t[0],g.t[1],g.t[2]];
+$('set').innerHTML=FA.map((f,i)=>`<div class="ph"><div><h3>${f[0]}</h3><p class="s">${i<3?`Níveis ${f[1]} a ${f[2]}`:'Nível 150 em diante'}</p></div><div><p class="s">${tx[i]}${g.i[i].includes('Morellonomicon')?' O Morellonomicon é a peça menos certa: a descrição do efeito dele admite mais de uma leitura.':''}</p>${list(g.i[i].map(n=>it(n,nota(n))))}</div></div>`).join('');
+const tri=(a,b,v)=>a.map((i,k)=>tal(w.t[i],i===b?'<b style="color:var(--hot)">Sugerida no guia</b>':v&&v[k]?v[k]:'Alternativa',comb(w.t[i]))).join('');
+$('pos').innerHTML=tri([7,8,9],7+g.p,g.pv);$('ap').innerHTML=tri([14,15,16],14+g.a,g.av).replaceAll('Sugerida no guia','Sugerido no guia');
+const ex=[...new Set(w.t.flatMap(x=>x.b))].filter(n=>!S.has(n)).sort((a,b)=>D.it[a].f-D.it[b].f||a.localeCompare(b));
+$('ex').innerHTML=`<h3>Conjunto que a wiki cita para este caminho</h3><p class="f">Na nossa conta, no nível 200, ${g.k<100?`ele dá ${g.k}% do dano do conjunto final sugerido`:'ele empata com o conjunto final sugerido'}. Boa parte dele é defesa ou combinação de efeitos.</p>${list(w.s.map(n=>it(n,'nível '+D.it[n].f)))}<br>`+(ex.length?`<h3>Itens que os talentos deste caminho citam</h3>${list(ex.map(n=>it(n,'nível '+D.it[n].f)))}`:'');
+$('ut').textContent='O que cada atributo aumenta em '+c.n;
+const u=[...c.d];u.push(['Chance de crítico',(c.cr?'a chance dos itens vale inteira':'só 25% da chance dos itens conta')+(c.cu?'; '+c.cu:'')]);
+u.push(['Aceleração de habilidade',cur==='yasuo'?'só encurta a recarga de W e R; o Q a ignora e o E já volta quase na hora':cur==='zeri'?'encurta a recarga de W, E e R; o Q é o ataque básico':cur==='yone'?'encurta a recarga de E e R; o Q e o W seguem a velocidade de ataque':'encurta a recarga de Q, W, E e R']);
+if(!c.m)u.push(['Mana','não muda nada: este campeão não usa mana']);
+u.push(['Multiplicador de dano',`habilidades × ${c.k[0]}, ataques básicos × ${c.k[1]}, efeitos de itens × ${c.k[2]}. Há ainda um ajuste próprio, × ${c.k[3]} do nível 45 em diante, que vale para os três`]);
+$('us').innerHTML=u.map(([a,t])=>`<div><dt>${a}</dt><dd>${t}</dd></div>`).join('');
+$('pr').innerHTML=c.g.r.map(t=>`<p style="margin-top:8px">${t}</p>`).join('');
+live()}
+function open(n){const x=D.it[n],w=K[cur].w[cam],cf=w.s.filter(m=>m!==n&&x.n.some(t=>t.includes(m)));
+$('dc').innerHTML=`<div class="card" style="--s:64px">${pic(x.i)}<div><h3 id="dn">${n}</h3><p>${x.t[0].toUpperCase()+x.t.slice(1)}</p></div></div><table>${x.a.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td></tr>`).join('')}</table><p class="f">Letra A. ${x.o||'Primeira faixa em que cai: '+x.f+'.'}</p>${x.p.map(p=>`<p><b>${p[0]}.</b> ${p[1]}</p>`).join('')}${V[n]?`<p>Não cai: vem de ${V[n]}. Ele enche ${n==='Abraço de Seraph'?'com habilidades':'com ataques e habilidades'} que acertam e, ao completar 360 de mana, evolui na Fonte por 2.500 de ouro.</p>`:''}${x.n.length?`<p class="s"><b>${cf.length?'Atenção, repete efeito de outra peça do conjunto ('+cf.join(', ')+').':'Efeitos que não somam.'}</b> ${x.n.join(' ')}</p>`:''}`;$('dlg').showModal()}
+const hash=()=>`#${cur}-${cam+1}-${lvl()}`,go=()=>{const m=location.hash.match(/^#([a-z-]+?)(?:-([123]))?(?:-(\d{1,3}))?$/);if(m&&K[m[1]]){cur=m[1];cam=m[2]?m[2]-1:K[cur].g.c;if(m[3])L[cur]=+m[3]}else if(!location.hash&&!localStorage.getItem('ultima'))cam=K[cur].g.c;sel=null;save();draw()};
+const put=()=>{try{history.replaceState(null,'',hash())}catch(e){}save()};
+const setL=v=>{L[cur]=Math.min(500,Math.max(1,Math.round(+v)||1));put();live()};
+$('dt').textContent=D.data;
+$('nr').oninput=e=>setL(e.target.value);$('nn').oninput=e=>e.target.value&&setL(e.target.value);$('nn').onblur=()=>live();
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;cam=K[cur].g.c;sel=null;put();draw();$('b-'+cur).focus()}};
+$('paths').onclick=e=>{const b=e.target.closest('button');if(b){cam=+b.dataset.p;sel=null;put();draw();$('p-'+cam).focus()}};
+$('tree').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;sel=sel===i?null:i;live()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-it]');if(b)open(b.dataset.it)});
+$('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('cp').onclick=async()=>{put();const b=$('cp');try{await navigator.clipboard.writeText(location.href);b.textContent='Link copiado'}catch(e){b.textContent='Copie o endereço do navegador'}setTimeout(()=>b.textContent='Copiar link desta build',2000)};
+if(window.top!==window)$('cp').hidden=true;
+addEventListener('hashchange',go);go();
+}</script></body></html>
