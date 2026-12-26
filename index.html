@@ -69,7 +69,7 @@ ol.st{list-style:none;margin:16px 0 0;padding:0;columns:2 290px;column-gap:40px}
 ol.st .q{flex:none;width:92px;color:var(--soft);font-size:14px}ol.st b{display:block;line-height:1.25}ol.st small{font-size:13px;color:var(--soft);display:block}ol.st .z{color:var(--hot)}ol.st li.ok{opacity:.5}ol.st li.ag .q{color:var(--hot);font-weight:700}
 </style>
 <main class="w">
-<section class="blk"><h2>Ordem exata dos talentos</h2><p class="f">Encha cada talento antes de passar ao próximo. Se uma façanha travar, compre o próximo liberado e volte depois.</p><ol class="st" id="st"></ol></section>
+<section class="blk"><h2>Ordem exata dos talentos</h2><p class="f">Encha cada talento antes de passar ao próximo. Se uma façanha travar, a fileira de cima não abre: ponha os pontos na raiz e, se ainda sobrar, guarde-os. No jogo, o botão Rota do ápice mostra as façanhas que faltam.</p><ol class="st" id="st"></ol></section>
 <section class="blk" style="margin-top:32px"><h2>O que equipar em cada fase</h2><div id="set" style="margin-top:16px"></div></section>
 <details style="margin-top:20px"><summary>Outras opções: posturas, ápices e itens</summary>
 <h3 style="margin-top:12px">Posturas</h3><div class="tri" id="pos"></div><h3 style="margin-top:28px">Ápices</h3><div class="tri" id="ap"></div><div id="ex" style="margin-top:24px"></div></details>
@@ -107,8 +107,9 @@ const save=()=>{try{localStorage.setItem('niveis',JSON.stringify(L));localStorag
 const G=()=>K[cur].w[cam].g;
 const ord=()=>{const g=G();return [0,1,2,3,4,5,6,7+g.p,10,11,12,13,14+g.a]};
 const steps=w=>{let s=0;return ord().map(i=>{const de=s+1;s+=w.t[i].p;return {i,at:niv(s),de:niv(de),s}})};
-const FA=[['Começo',1,19],['Primeiros lendários',20,99],['Transição',100,149],['Conjunto final',150,999]];
+const FA=[['Começo',1,19],['Primeiros lendários',20,139],['Segunda leva',140,169],['Conjunto final',170,999]];
 const nota=n=>V[n]?'vem de '+V[n]:'';
+const onde=n=>{const i=D.it[n];return V[n]?'Não cai: vem de '+V[n]+'.':!/lend/i.test(i.t)?'':'Cai de monstros comuns a partir de '+(i.f<100?'Krugs Azul (abre no nível 26) e de chefes a partir do nível 20':i.f<150?'Rota Superior (abre no nível 125)':'Gromp Azul (abre no nível 155)')+'. Na letra D, pode cair antes, desde Krugs Azul.'};
 const it=(n,x,o)=>`<li class="${o?'off':''}"><button type="button" data-it="${n}">${pic(D.it[n].i)}${n}${x?`<small>${x}</small>`:''}</button></li>`;
 const list=a=>`<ul class="its">${a.join('')}</ul>`;
 const comb=x=>x.c.map(c=>`<p style="margin-top:6px"><b>Combinação ${c[0]}</b>, com ${c[1]} (${c[2]}): ${c[3]}</p>`).join('');
@@ -120,9 +121,10 @@ const p=FA.findIndex(f=>l<=f[2]),z=[...Z].reverse().find(z=>z[0]<=l);let h=`<h2>
 if(sel!==null)h+=tal(sel<0?c.r:w.t[sel],'Talento escolhido',comb(sel<0?c.r:w.t[sel]));
 if(nx){const x=w.t[nx.i],f=P-(nx.s-x.p);h+=tal(x,`<b>Ponha os pontos aqui.</b> ${x.p===100||f<1?`Fecha no nível ${nx.at}`:`Já cabem ${f} de ${x.p}; fecha no nível ${nx.at}`}.`)}
 else h+=P<310?tal(c.r,'<b>Ponha os pontos aqui.</b> Fecha no nível 310.'):'<p>Caminho completo. Os pontos que sobram vão para outro caminho.</p>';
+const fz=st.find(s=>s.s>P&&s!==nx&&w.t[s.i].z);if(fz)h+=`<p><b>Vá juntando a façanha de ${w.t[fz.i].n}:</b> ${w.t[fz.i].z} Ela libera o passo ${st.indexOf(fz)+1}, no nível ${fz.de}.</p>`;
 if(p===0){const O=new Map(D.o.map(([v,n,q])=>[n,num(q)+' de ouro'+(v>l?', nível '+v:'')]));h+=`<div><h3>Compre no Ornn agora</h3>${list(G().i[0].map(n=>it(n,O.get(n)||'cai dos monstros')))}<p class="f">Poção de Vida no Lojista: 12 de ouro.${c.m?' Poção de Mana: 5.':' Este campeão não usa mana.'}</p></div>`}
-else h+=`<div><h3>Equipe agora</h3>${list(G().i[p].map(n=>it(n,nota(n))))}</div>`;
-h+=`<p><b>Zona:</b> ${z[1]}. É a que o mapa marca com a estrela no seu nível, se o campeão não costuma morrer nela.</p>`;
+else h+=`<div><h3>Monte este conjunto</h3><p class="f">Toque no item para ver onde cai.</p>${list(G().i[p].map(n=>it(n,nota(n))))}</div>`;
+h+=`<p><b>Zona:</b> ${z[1]}. É a da estrela do mapa (M) no seu nível. Se a <b>seta verde</b> estiver em outra, vá nela: marca o melhor XP por hora do seu campeão.</p>`;
 $('now').innerHTML=h;
 document.querySelectorAll('.ph').forEach((e,i)=>e.classList.toggle('cur',i===p));
 document.querySelectorAll('#st li').forEach((e,i)=>{const s=i<13?st[i].s:310;e.className=s<=P?'ok':(i<13?st[i]===nx:!nx)?'ag':''});
@@ -134,8 +136,8 @@ $('pq').innerHTML=cam===c.g.c?c.g.y:`Você está vendo uma alternativa. O guia s
 $('pt').textContent=w.n;$('pl').textContent=w.l;
 const li=(x,q,s)=>`<li><span class="q">${q}</span>${pic(x.i)}<div><b>${x.n}</b><small>${s}</small>${x.z?`<small class="z">Façanha: ${x.z}</small>`:''}</div></li>`;
 $('st').innerHTML=st.map(s=>{const x=w.t[s.i];return x.p===100?li(x,`Nível ${s.de} a ${s.at}`,`100 pontos: o primeiro nível fecha no ${s.s-60}`):li(x,`Nível ${s.de} a ${s.at}`,`${x.p} pontos, até ${x.v}/${x.v}`)}).join('')+li(c.r,'Nível 301 a 310','10 pontos, até 10/10. Raiz, opcional: comprar antes atrasa o resto em 10 níveis');
-const tx=['Peças simples com os atributos deste caminho. Troque pelo que a seta ▲ da Mochila indicar.',g.t[0],g.t[1],g.t[2]];
-$('set').innerHTML=FA.map((f,i)=>`<div class="ph"><div><h3>${f[0]}</h3><p class="s">${i<3?`Níveis ${f[1]} a ${f[2]}`:'Nível 150 em diante'}</p></div><div><p class="s">${tx[i]}${g.i[i].includes('Morellonomicon')?' O Morellonomicon é a peça menos certa: a descrição do efeito dele admite mais de uma leitura.':''}</p>${list(g.i[i].map(n=>it(n,nota(n))))}</div></div>`).join('');
+const tx=['Básicos da loja do Ornn, do que mais aumenta o dano para o que menos aumenta. Ele vende na letra C. Nos espaços que sobrarem, use o que cair. Troque pelo que a seta ▲ da Mochila indicar.',g.t[0],g.t[1],g.t[2]];
+$('set').innerHTML=FA.map((f,i)=>`<div class="ph"><div><h3>${f[0]}</h3><p class="s">${i<3?`Níveis ${f[1]} a ${f[2]}`:'Nível 170 em diante'}</p></div><div><p class="s">${tx[i]}${g.i[i].includes('Morellonomicon')?' O Morellonomicon é a peça menos certa: a descrição do efeito dele admite mais de uma leitura.':''}</p>${list(g.i[i].map(n=>it(n,nota(n))))}</div></div>`).join('');
 const tri=(a,b,v)=>a.map((i,k)=>tal(w.t[i],i===b?'<b style="color:var(--hot)">Sugerida no guia</b>':v&&v[k]?v[k]:'Alternativa',comb(w.t[i]))).join('');
 $('pos').innerHTML=tri([7,8,9],7+g.p,g.pv);$('ap').innerHTML=tri([14,15,16],14+g.a,g.av).replaceAll('Sugerida no guia','Sugerido no guia');
 const ex=[...new Set(w.t.flatMap(x=>x.b))].filter(n=>!S.has(n)).sort((a,b)=>D.it[a].f-D.it[b].f||a.localeCompare(b));
@@ -143,13 +145,13 @@ $('ex').innerHTML=`<h3>Conjunto que a wiki cita para este caminho</h3><p class="
 $('ut').textContent='O que cada atributo aumenta em '+c.n;
 const u=[...c.d];u.push(['Chance de crítico',(c.cr?'a chance dos itens vale inteira':'só 25% da chance dos itens conta')+(c.cu?'; '+c.cu:'')]);
 u.push(['Aceleração de habilidade',cur==='yasuo'?'só encurta a recarga de W e R; o Q a ignora e o E já volta quase na hora':cur==='zeri'?'encurta a recarga de W, E e R; o Q é o ataque básico':cur==='yone'?'encurta a recarga de E e R; o Q e o W seguem a velocidade de ataque':'encurta a recarga de Q, W, E e R']);
-if(!c.m)u.push(['Mana','não muda nada: este campeão não usa mana']);
+if(!c.m)u.push(['Mana','este campeão não gasta mana; ela só serve para passivas de itens que contam a mana']);
 u.push(['Multiplicador de dano',`habilidades × ${c.k[0]}, ataques básicos × ${c.k[1]}, efeitos de itens × ${c.k[2]}. Há ainda um ajuste próprio, × ${c.k[3]} do nível 45 em diante, que vale para os três`]);
 $('us').innerHTML=u.map(([a,t])=>`<div><dt>${a}</dt><dd>${t}</dd></div>`).join('');
 $('pr').innerHTML=c.g.r.map(t=>`<p style="margin-top:8px">${t}</p>`).join('');
 live()}
 function open(n){const x=D.it[n],w=K[cur].w[cam],cf=w.s.filter(m=>m!==n&&x.n.some(t=>t.includes(m)));
-$('dc').innerHTML=`<div class="card" style="--s:64px">${pic(x.i)}<div><h3 id="dn">${n}</h3><p>${x.t[0].toUpperCase()+x.t.slice(1)}</p></div></div><table>${x.a.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td></tr>`).join('')}</table><p class="f">Letra A. ${x.o||'Primeira faixa em que cai: '+x.f+'.'}</p>${x.p.map(p=>`<p><b>${p[0]}.</b> ${p[1]}</p>`).join('')}${V[n]?`<p>Não cai: vem de ${V[n]}. Ele enche ${n==='Abraço de Seraph'?'com habilidades':'com ataques e habilidades'} que acertam e, ao completar 360 de mana, evolui na Fonte por 2.500 de ouro.</p>`:''}${x.n.length?`<p class="s"><b>${cf.length?'Atenção, repete efeito de outra peça do conjunto ('+cf.join(', ')+').':'Efeitos que não somam.'}</b> ${x.n.join(' ')}</p>`:''}`;$('dlg').showModal()}
+$('dc').innerHTML=`<div class="card" style="--s:64px">${pic(x.i)}<div><h3 id="dn">${n}</h3><p>${x.t[0].toUpperCase()+x.t.slice(1)}</p></div></div><table>${x.a.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td></tr>`).join('')}</table><p class="f">Letra A. ${x.o||'Primeira faixa em que cai: '+x.f+'.'}</p>${x.p.map(p=>`<p><b>${p[0]}.</b> ${p[1]}</p>`).join('')}${onde(n)&&!V[n]?`<p>${onde(n)}</p>`:''}${V[n]?`<p>Não cai: vem de ${V[n]}. Ele enche ${n==='Abraço de Seraph'?'com habilidades':'com ataques e habilidades'} que acertam e, ao completar 360 de mana, evolui na Fonte por 2.500 de ouro.</p>`:''}${x.n.length?`<p class="s"><b>${cf.length?'Atenção, repete efeito de outra peça do conjunto ('+cf.join(', ')+').':'Efeitos que não somam.'}</b> ${x.n.join(' ')}</p>`:''}`;$('dlg').showModal()}
 const hash=()=>`#${cur}-${cam+1}-${lvl()}`,go=()=>{const m=location.hash.match(/^#([a-z-]+?)(?:-([123]))?(?:-(\d{1,3}))?$/);if(m&&K[m[1]]){cur=m[1];cam=m[2]?m[2]-1:K[cur].g.c;if(m[3])L[cur]=+m[3]}else if(!location.hash&&!localStorage.getItem('ultima'))cam=K[cur].g.c;sel=null;save();draw()};
 const put=()=>{try{history.replaceState(null,'',hash())}catch(e){}save()};
 const setL=v=>{L[cur]=Math.min(500,Math.max(1,Math.round(+v)||1));put();live()};
