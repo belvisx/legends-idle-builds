@@ -1,11 +1,13 @@
 // Compara as páginas da wiki com a leitura usada no guia. O cache da Vercel segura a resposta por 1 dia.
-const BASE = {katarina:["17ttmi399l","h7aptf8em"],lulu:["rnajjb92z","emsuvy8bc"],locke:["1mymfcdaep","18b39c7818"],ahri:["1reufgf9j1","15z45fs8pr"],sion:["xrumas94n","1x4bpo28uy"],lux:["1mfjh2f8vi","czn3m08u9"],twitch:["2r7ay39ta","1sqf92f9tt"],yone:["14psm8d95f","1uiwobj7ux"],yasuo:["s9gdpl8ri","1vachvq92w"],irelia:["5k3egt8s2","vsh5hh8g9"],ezreal:["1ha257d8v7","shputl8kq"],"aurelion-sol":["po2vzh9at","1gaf8q58xw"],darius:["1ikd8c38g4","17wb7718ll"],galio:["s4tdid9b5","rtsy3s94d"],braum:["cuwluf8he","1ba45bl955"],draven:["xmp2409dn","1h1oqbf8ks"],singed:["1hg5yw78ft","10igfme8fd"],zeri:["1kzeool9sr","w8zwic9by"],garen:["10i7moo8gx","1k0u778hb"]};
+// Leitura de 27/12/2026: [página do campeão, página da árvore]. Para refazer: node api/mudou.mjs --base
+const BASE = {"ahri":["wf6cuu9i5","xv5xtq8ow"],"aurelion-sol":["1wqcokj99w","5hy1f08x6"],"braum":["1ty5vu68gi","9hrjkw949"],"darius":["141sale8f8","182vwck8kp"],"draven":["1se63g59cr","1dlca0a8jw"],"ezreal":["y4w25k8ub","98snvc8ju"],"galio":["5t5mvw9a9","151rea593h"],"garen":["3sw8vx8g1","1squdh98gg"],"irelia":["1k8dzpw8r6","292a7w8fd"],"katarina":["1p95b2y98p","1v4mkpk8dr"],"locke":["ue70ckadt","1dzu5y180e"],"lulu":["rg1ym6923","1pl2ayb8ag"],"lux":["upk4se8um","1uk80j18td"],"singed":["1rhnta68ex","1qdrhe38eh"],"sion":["x60iq993r","7rmi708u4"],"twitch":["1ek6b8a9se","186y5ry9sx"],"yasuo":["1feyvg88qm","186xmij920"],"yone":["1cbp89w94j","1m8l0s67u1"],"zeri":["vkiyro9rr","3tsvlt9b2"]};
 const marca = h => {
   const a = h.indexOf('<main'), b = h.lastIndexOf('</main>');
   let t = (a >= 0 ? h.slice(a, b > a ? b : undefined) : h)
     .replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '')
     .replace(/&[#\w]+;/g, '').replace(/[^\p{L}\p{N}%]/gu, '');
-  t = t.split('WikidoLegendsIdleNavega')[0];
+  // a data do rodapé muda a cada publicação do jogo, mesmo quando o texto fica igual
+  t = t.split('WikidoLegendsIdleNavega')[0].replace(/Publicadajuntocomojogoem\d{8}$/, '');
   let x = 2166136261;
   for (let i = 0; i < t.length; i++) { x ^= t.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; }
   return x.toString(36) + t.length.toString(36);
@@ -28,4 +30,13 @@ export default async function handler(req, res) {
   const ok = falhou.length === 0;
   res.setHeader('Cache-Control', ok ? 'public, s-maxage=86400, stale-while-revalidate=3600' : 'public, s-maxage=3600');
   res.status(200).json({ ok, mudou, quando: new Date().toISOString() });
+}
+
+if (typeof process !== 'undefined' && process.argv[2] === '--base') {
+  const B = {};
+  for (const c of process.argv[3] ? process.argv[3].split(',') : Object.keys(BASE)) {
+    B[c] = [];
+    for (const p of ['campeoes', 'arvores']) B[c].push(marca(await (await fetch(`https://wiki.legendsidle.lol/${p}/${c}`)).text()));
+  }
+  console.log('const BASE = ' + JSON.stringify(B) + ';');
 }
